@@ -56,6 +56,7 @@ h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.08;margin:0}
 .nav a{color:var(--sand);text-decoration:none;font-weight:500;padding:9px 14px;border-radius:999px;transition:background .2s}
 .nav a:hover{background:rgba(255,255,255,.1)}
 .nav .btn{padding:11px 20px;margin-left:8px}
+.nav .btn-gold,.nav .btn-gold:hover{color:var(--deep);background:var(--gold)}
 .burger{display:none;background:none;border:0;color:var(--sand);padding:8px;cursor:pointer}
 .burger svg{width:28px;height:28px}
 
@@ -209,6 +210,10 @@ footer p{margin:0}
 /* Floating call */
 .fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;display:none;align-items:center;gap:10px;background:var(--coral);color:#fff;text-decoration:none;font-weight:600;padding:14px 20px;border-radius:999px;box-shadow:0 14px 30px -8px rgba(232,96,60,.8)}
 .fab svg{width:20px;height:20px}
+.fab-tel{right:auto;left:18px;padding:14px;background:var(--navy);box-shadow:0 14px 30px -8px rgba(6,26,43,.7)}
+.menu-cta{margin:38px auto 0;max-width:560px;text-align:center;padding:26px 22px;border:1px solid rgba(226,178,92,.35);border-radius:22px;background:rgba(226,178,92,.07)}
+.menu-cta p{margin:0 0 16px;font-size:17px}.menu-cta b{color:var(--gold)}
+
 
 /* Reveal */
 .rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
@@ -270,9 +275,10 @@ footer p{margin:0}
       <a href="#menu">Menú</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#visitanos">Visítanos</a>
-      <a href="tel:+525556187180" class="btn btn-gold">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-        Llamar
+      <a href="tel:+525556187180">Llamar</a>
+      <a href="https://pardaillan4-alt.github.io/Pulpito-pos/pedir/" class="btn btn-gold">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        Pedir para recoger
       </a>
     </nav>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
@@ -289,7 +295,8 @@ footer p{margin:0}
       <h1>El Pulpito Pirata<em>Sabor del mar, directo a tu mesa</em></h1>
       <p class="lead">Cócteles bien servidos, caldos que levantan el ánimo, mojarras doraditas y pulpo preparado como en la costa. Todo hecho al momento, con mariscos frescos todos los días.</p>
       <div class="ctas">
-        <a href="#menu" class="btn btn-gold">Ver el menú
+        <a href="https://pardaillan4-alt.github.io/Pulpito-pos/pedir/" class="btn btn-gold">Pide para recoger</a>
+      <a href="#menu" class="btn btn-ghost">Ver el menú
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a href="#visitanos" class="btn btn-ghost">Cómo llegar</a>
@@ -413,6 +420,7 @@ footer p{margin:0}
     </div>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="items" id="items"></div>
+    <div class="menu-cta"><p><b>¿Se te antojó algo?</b> Arma tu pedido aquí y pasa a recogerlo, sin esperar.</p><a href="https://pardaillan4-alt.github.io/Pulpito-pos/pedir/" class="btn btn-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg> Pide para recoger</a></div>
     <p class="menu-note">Los precios pueden cambiar sin previo aviso. ¿Alguna alergia? Avísanos y lo preparamos a tu gusto.</p>
   </div>
 </section>
@@ -506,6 +514,7 @@ footer p{margin:0}
         </div>
 
         <div class="ctas">
+          <a class="btn btn-gold" href="https://pardaillan4-alt.github.io/Pulpito-pos/pedir/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg> Pide y pasa a recoger</a>
           <a class="btn btn-navy" href="https://www.google.com/maps/search/?api=1&query=Avenida%20Santa%20%C3%9Arsula%20%26%20Santo%20Tom%C3%A1s%2C%20Pedregal%20de%20Santa%20%C3%9Arsula%2C%20Coyoac%C3%A1n%2C%20CDMX" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>
             Cómo llegar
@@ -538,9 +547,12 @@ footer p{margin:0}
   </div>
 </footer>
 
-<a href="tel:+525556187180" class="fab" aria-label="Llamar al restaurante">
+<a href="tel:+525556187180" class="fab fab-tel" aria-label="Llamar al restaurante">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-  Llamar
+</a>
+<a href="https://pardaillan4-alt.github.io/Pulpito-pos/pedir/" class="fab" aria-label="Pedir para recoger">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+  Pedir
 </a>
 
 <script>
