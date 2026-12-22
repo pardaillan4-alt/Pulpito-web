@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Pide en línea y pasa por tu comida · El Pulpito Pirata</title>
+<meta name="description" content="Arma tu pedido de mariscos en línea, pasa por él a la marisquería El Pulpito Pirata en Santa Úrsula, Coyoacán, y paga al recoger. Tostadas, cócteles, ostiones, mojarras y más.">
+<link rel="canonical" href="https://marisqueriaelpulpitopirata.com/pedir/">
+<meta name="theme-color" content="#E4D6F6">
+<link rel="icon" href="../img/pulpito-cara.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../img/icono-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="El Pulpito Pirata">
+<meta property="og:title" content="Pide en línea · El Pulpito Pirata">
+<meta property="og:description" content="Arma tu pedido, pasa por él y paga al recoger. Mariscos en Santa Úrsula, Coyoacán.">
+<meta property="og:url" content="https://marisqueriaelpulpitopirata.com/pedir/">
+<meta property="og:image" content="https://marisqueriaelpulpitopirata.com/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El Pulpito Pirata sirviendo mariscos con sus tentáculos">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fuentes/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/chivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/pedir.css">
+<noscript><style>.busca,.ph-a,.filtro,#menu{display:none!important}</style></noscript>
+</head>
+<body data-vista="menu">
+<header class="tope" id="tope">
+  <div class="env">
+    <a class="marca" href="../" aria-label="El Pulpito Pirata, ir al inicio"><img src="../img/pulpito-cara.svg" width="452" height="506" alt=""><span>El Pulpito Pirata</span></a>
+    <span class="estado" id="estado" hidden></span>
+    <nav class="nav" aria-label="Más del Pulpito"><a href="../#carta">La carta</a><a href="../#visitanos">Visítanos</a><a href="tel:+525556187180">55 5618 7180</a></nav>
+  </div>
+</header>
+
+<main>
+<div id="carta">
+  <section class="ph" aria-label="Pedido en línea">
+    <div class="env">
+      <h1>¿Qué se te antoja?</h1>
+      <p class="ph-s">Pide aquí, pasa por tu comida y paga al recoger.</p>
+      <div class="ph-b">
+        <form class="busca" role="search" action="#">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>
+          <label class="oculto" for="busca">Busca un platillo</label>
+          <input id="busca" type="search" placeholder="Busca un platillo" autocomplete="off" autocapitalize="none" enterkeyhint="search">
+          <button type="button" class="redondo" id="borra" aria-label="Borrar la búsqueda" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </form>
+        <div class="ph-z" aria-hidden="true">
+          <img class="ph-l ph-l1" src="../fotos/tostada-360.webp" srcset="../fotos/tostada-360.webp 360w, ../fotos/tostada-720.webp 720w" sizes="230px" width="1100" height="1070" alt="" loading="lazy">
+          <img class="ph-l ph-l2" src="../fotos/coctel-camaron-claro-360.webp" srcset="../fotos/coctel-camaron-claro-360.webp 226w, ../fotos/coctel-camaron-claro-720.webp 453w" sizes="150px" width="692" height="1100" alt="" loading="lazy">
+          <img class="ph-p" id="ph-p" src="../img/pulpito.svg" width="716" height="744" alt="">
+        </div>
+      </div>
+      <p class="ph-a">¿No te decides? <button type="button" class="liga" id="suerte">Que escoja el pulpito</button></p>
+    </div>
+    <div class="marea" aria-hidden="true"><svg class="o1" viewBox="0 0 2880 64" preserveAspectRatio="none"><path fill="#3B2260" d="M0 24c120-22 240 22 360 6s240-28 360-6 240 22 360 6 240-28 360-6 240 22 360 6 240-28 360-6 240 22 360 6 240-28 360-6V64H0z"/></svg><svg class="o2" viewBox="0 0 2880 64" preserveAspectRatio="none"><path fill="#1B0E29" d="M0 42c90-18 180 14 288 6s180-24 288-6 180 14 288 6 180-24 288-6 180 14 288 6 180-24 288-6 180 14 288 6 180-24 288-6 180 14 288 6 180-24 288-6V64H0z"/></svg></div>
+  </section>
+
+  <nav class="filtro oscuro" id="filtro-n" aria-label="Partes de la carta"><div class="env"><ul id="filtro"></ul></div></nav>
+
+  <div class="tira" id="tira" hidden></div>
+  <div class="aviso" id="aviso" role="status" hidden></div>
+  <div id="otra" hidden></div>
+
+  <div class="env cuerpo">
+    <div class="carta" id="carta-c">
+      <div id="menu"><p class="nadie" role="status">Abriendo la carta…</p></div>
+      <noscript><p class="nadie">Para pedir en línea hace falta activar JavaScript en tu navegador. También puedes pedir por teléfono o WhatsApp al <a href="tel:+525556187180">55 5618 7180</a>, o ver <a href="../#carta">la carta con precios</a>.</p></noscript>
+    </div>
+    <aside class="lado" id="lado" aria-label="Tu pedido"></aside>
+  </div>
+</div>
+
+<div id="seguir" hidden></div>
+</main>
+
+<footer class="pie oscuro">
+  <div class="marea" aria-hidden="true"><svg class="o1" viewBox="0 0 2880 64" preserveAspectRatio="none"><path fill="#3B2260" d="M0 24c120-22 240 22 360 6s240-28 360-6 240 22 360 6 240-28 360-6 240 22 360 6 240-28 360-6 240 22 360 6 240-28 360-6V64H0z"/></svg><svg class="o2" viewBox="0 0 2880 64" preserveAspectRatio="none"><path fill="#1B0E29" d="M0 42c90-18 180 14 288 6s180-24 288-6 180 14 288 6 180-24 288-6 180 14 288 6 180-24 288-6 180 14 288 6 180-24 288-6 180 14 288 6 180-24 288-6V64H0z"/></svg></div>
+  <div class="env pie-g">
+    <p class="pie-m">Aquí te esperamos</p>
+    <p>Av. Santa Úrsula esquina con Santo Tomás 648-L 5, Pedregal de Santa Úrsula, Coyoacán, CDMX.<br>Todos los días, de 10 de la mañana a 7 de la noche.</p>
+    <nav class="pie-l" aria-label="Pie de página"><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Santa%20%C3%9Arsula%20%26%20Santo%20Tom%C3%A1s%2C%20Pedregal%20de%20Santa%20%C3%9Arsula%2C%20Coyoac%C3%A1n%2C%20CDMX" target="_blank" rel="noopener">Cómo llegar</a><a href="tel:+525556187180">55 5618 7180</a><a href="https://wa.me/525556187180" target="_blank" rel="noopener">WhatsApp</a><a href="../">Página principal</a></nav>
+    <small>Marisquería El Pulpito Pirata, Coyoacán, Ciudad de México</small>
+  </div>
+</footer>
+
+<div class="barra-p" id="barra" hidden><button type="button" class="bt" id="ver"><b id="barra-n">0</b><span>Ver mi pedido</span><b id="barra-t"></b></button></div>
+
+<dialog class="hoja" id="hoja" aria-labelledby="hj-t"></dialog>
+
+<dialog class="hoja cuenta" id="cuenta" aria-labelledby="pd-t">
+  <section class="pedido" id="pedido" aria-labelledby="pd-t">
+    <header class="pd-c"><h2 class="got" id="pd-t">Tu pedido</h2><button type="button" class="redondo" data-cierra="cuenta" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="pd-s">
+      <div class="tkt" id="tkt"></div>
+      <div class="pd-av" id="pd-av" role="status" hidden></div>
+      <form id="datos" class="datos" novalidate hidden>
+        <div class="cps">
+          <div><label class="cp-l" for="nom">Tu nombre</label><input class="cp" id="nom" name="nombre" autocomplete="given-name" maxlength="30" enterkeyhint="next" aria-describedby="e-nom"><p class="err" id="e-nom" role="alert"></p></div>
+          <div><label class="cp-l" for="tel">Tu teléfono</label><input class="cp" id="tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="18" enterkeyhint="done" placeholder="10 dígitos" aria-describedby="e-tel"><p class="err" id="e-tel" role="alert"></p></div>
+        </div>
+        <fieldset class="gp"><legend>¿A qué hora pasas?</legend>
+          <div class="ops">
+            <label class="op"><input type="radio" name="cuando" id="hr-ya" value="ya" checked><span class="op-c"><span class="op-t">Lo antes posible<small>En unos 30 minutos</small></span></span></label>
+            <label class="op"><input type="radio" name="cuando" id="hr-ot" value="otra"><span class="op-c"><span class="op-t">Más tarde<small>Escoge la hora</small></span></span></label>
+          </div>
+          <div class="hr-c" id="hr-c" hidden><label class="oculto" for="hr">Hora para recoger</label><select class="cp" id="hr"></select></div>
+        </fieldset>
+        <label class="cp-l" for="nota">Nota para la cocina <small>Opcional</small></label>
+        <input class="cp" id="nota" maxlength="140" autocomplete="off" enterkeyhint="done" placeholder="Ej. sin cubiertos, por favor">
+      </form>
+    </div>
+    <div class="pd-pie" id="pd-pie" hidden>
+      <p class="pd-e" id="pd-e" role="alert" hidden></p>
+      <button type="submit" form="datos" class="bt" id="enviar"></button>
+      <p class="pd-n">Pagas al recoger, en efectivo o con tarjeta.</p>
+    </div>
+  </section>
+</dialog>
+
+<div class="dicho-c" id="dicho" role="status" aria-live="polite"></div>
+
+<script src="../js/carta.js" defer></script>
+<script src="../js/pedir.js" defer></script>
+</body>
+</html>

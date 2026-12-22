@@ -1,0 +1,96 @@
+/* El Pulpito Pirata · base compartida (página principal y pedidos)
+   Los colores salen del propio pulpito: su piel lila, la tinta de su sombrero, el rojo de su paliacate y el oro de sus sables. */
+@font-face{font-family:"Grenze Gotisch";src:url(../fuentes/grenze-gotisch.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Chivo";src:url(../fuentes/chivo.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Chivo";src:url(../fuentes/chivo-italica.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+:root{
+  --lila:#E4D6F6;--lila2:#D8C6F1;--lila3:#BD9BE2;--piel:#DCC6F3;--morado:#6B48A0;
+  --tinta:#1B0E29;--tinta2:#24123A;--tinta3:#3B2260;
+  --rojo:#E12A1C;--rojo2:#B3170F;--oro:#FFC21A;--verde:#4F8A10;
+  --papel:#FFFDF8;--papel2:#F8F3FD;--gris:#5E4F70;--raya:#E3D7F1;
+  --gotica:"Grenze Gotisch","Pirata One",Georgia,serif;--texto:"Chivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --lat:clamp(18px,4.4vw,56px);--ancho:1240px;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block;max-width:100%}img{height:auto}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,.cat h3,.got{font-family:var(--gotica);font-weight:900;line-height:.88;letter-spacing:-.012em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:6px}
+.oscuro :focus-visible,.oscuro:focus-visible{outline-color:var(--oro)}
+.env{max-width:calc(var(--ancho) + 2*var(--lat));margin-inline:auto;padding-inline:var(--lat)}
+.oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* botones: contorno de tinta como el dibujo del pulpito y un «labio» abajo que se hunde al apretar */
+.bt{--c:var(--rojo);--t:#fff;--l:var(--rojo2);display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:56px;padding:.55em 1.45em .72em;border:3px solid var(--tinta);border-radius:999px;background:var(--c);color:var(--t);font:700 1.06rem/1.15 var(--texto);text-decoration:none;text-align:center;box-shadow:inset 0 -6px 0 var(--l);transition:transform .16s cubic-bezier(.3,1.6,.6,1),box-shadow .16s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bt:hover{transform:translateY(-2px)}
+.bt:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 var(--l);transition-duration:.05s}
+.bt-claro{--c:var(--papel);--t:var(--tinta);--l:#DCCFEA}
+.bt-oro{--c:var(--oro);--t:var(--tinta);--l:#E09A00}
+.bt-chico{min-height:46px;font-size:1rem;padding:.35em 1.15em .5em;box-shadow:inset 0 -4px 0 var(--l)}
+.bts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- encabezado ---------- */
+.tope{position:sticky;top:0;z-index:40;height:66px;margin-bottom:-66px;transition:background .25s,box-shadow .25s}
+.tope .env{display:flex;align-items:center;gap:14px;height:100%}
+.tope.fijo{background:var(--papel);box-shadow:0 3px 0 var(--tinta)}
+.marca{display:flex;align-items:center;gap:9px;text-decoration:none;font:900 1.72rem/1 var(--gotica);letter-spacing:-.01em;white-space:nowrap;margin-right:auto}
+.marca img{width:46px;height:auto}
+.nav{display:none}
+@media (max-width:389px){.tope .env{gap:8px}.marca{gap:7px;font-size:1.52rem}.marca img{width:41px}}
+.estado{display:inline-flex;align-items:center;gap:.55em;font-weight:700;font-size:.95rem;line-height:1.2}
+.estado::before{content:"";width:.72em;height:.72em;border-radius:50%;background:#9A8BAE;border:2px solid var(--tinta);flex:none}
+.estado.si::before{background:#5FBF2A}
+.tope .estado{font-size:.95rem}
+@media (min-width:900px){.tope .estado{display:none}}
+
+/* olas de tinta */
+.marea{position:absolute;left:0;right:0;bottom:-1px;z-index:5;height:58px;overflow:hidden;pointer-events:none}
+.marea svg{position:absolute;bottom:0;left:0;width:max(200%,2880px);max-width:none;height:100%}
+.marea .o1{animation:marea 26s linear infinite}.marea .o2{animation:marea 17s linear infinite reverse}
+@keyframes marea{to{transform:translateX(-50%)}}
+
+/* colores y dibujos de la lotería */
+.c-turquesa{--f:#45C1B2;--f2:#2FAA9C}.c-rosa{--f:#FF9DBD;--f2:#F782A9}.c-coral{--f:#F4604A;--f2:#DF4631}.c-lila{--f:#C3A2EC;--f2:#AE88DF}.c-cielo{--f:#86CBEF;--f2:#66B6E2}.c-oro{--f:#FFC21A;--f2:#F3AB00}
+.m-sol{background:repeating-conic-gradient(from 0deg at 50% 56%,var(--f) 0 11.25deg,var(--f2) 11.25deg 22.5deg)}
+.m-puntos{background:radial-gradient(circle,var(--f2) 26%,transparent 28%) 0 0/26px 26px,radial-gradient(circle,var(--f2) 26%,transparent 28%) 13px 13px/26px 26px var(--f)}
+.m-olas{background:radial-gradient(circle at 50% 100%,var(--f) 0 24%,var(--f2) 25% 38%,var(--f) 39% 53%,var(--f2) 54% 67%,transparent 68%) 0 0/44px 22px,var(--f)}
+
+/* partes de la carta */
+.filtro{position:sticky;top:66px;z-index:30;margin-top:26px;background:var(--papel);border-block:3px solid var(--tinta)}
+.filtro ul{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:7px}
+.filtro ul::-webkit-scrollbar{display:none}
+.filtro a{display:block;padding:.5em .95em .55em;border-radius:999px;font-weight:700;font-size:1.02rem;text-decoration:none;white-space:nowrap}
+.filtro a:hover{background:var(--papel2)}
+.filtro a[aria-current]{background:var(--tinta);color:var(--papel)}
+.pts{flex:1;min-width:14px;border-bottom:2.5px dotted #BDAAD6;transform:translateY(-.22em)}
+.ago{font-style:normal;font-weight:700;font-size:.9rem;color:var(--rojo2);white-space:nowrap}
+
+/* una ventosa, para numerar pasos */
+.vent{position:relative;display:grid;place-items:center;width:70px;height:70px;border:5px solid var(--tinta);border-radius:50%;background:var(--papel);color:var(--tinta);box-shadow:inset 0 0 0 6px var(--piel);font:900 2.3rem/1 var(--gotica);padding-bottom:4px}
+
+/* ---------- pie ---------- */
+.pie{position:relative;isolation:isolate;background:var(--tinta);color:#E8DDF5;padding:0 0 calc(110px + env(safe-area-inset-bottom))}
+.pie .marea{bottom:100%;margin-bottom:-1px}
+.pie-g{position:relative;display:grid;gap:26px;padding-top:26px}
+.pie-m{position:relative;font:900 clamp(3.6rem,17.6vw,9rem)/.82 var(--gotica);color:var(--papel);letter-spacing:-.015em}
+.pie-l{display:flex;flex-wrap:wrap;gap:6px 22px}
+.pie-l a{padding:6px 0;font-weight:600;text-underline-offset:.25em;text-decoration-thickness:2px;text-decoration-color:#6B48A0}
+.pie small{font-size:.92rem;color:#B9A8CF}
+
+@media (min-width:900px){
+  body{font-size:18px}
+  .tope{height:78px;margin-bottom:-78px}
+  .marca{font-size:2.05rem}.marca img{width:56px}
+  .nav{display:flex;gap:4px}
+  .nav a{padding:.55em .85em;border-radius:999px;font-weight:700;font-size:1.02rem;text-decoration:none}
+  .nav a:hover{background:rgba(27,14,41,.09)}
+  .filtro{top:78px}
+  .pie{padding-bottom:44px}
+}
+@media (min-width:1024px){.marea{height:66px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bt,.bt:hover,.bt:active{transition:none;transform:none}.marea .o1,.marea .o2{animation:none}}
+@media (max-width:899px){.solo-compu{display:none}}
