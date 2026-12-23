@@ -1,10 +1,10 @@
 /* El Pulpito Pirata · base compartida (página principal y pedidos)
-   Los colores salen del propio pulpito: su piel lila, la tinta de su sombrero, el rojo de su paliacate y el oro de sus sables. */
+   El pulpito es el del logotipo (piel rosa, sombrero marino, paliacate rojo). La página lo rodea de lila, tinta, rojo y oro. */
 @font-face{font-family:"Grenze Gotisch";src:url(../fuentes/grenze-gotisch.woff2) format("woff2");font-weight:700 900;font-display:swap}
 @font-face{font-family:"Chivo";src:url(../fuentes/chivo.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Chivo";src:url(../fuentes/chivo-italica.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
 :root{
-  --lila:#E4D6F6;--lila2:#D8C6F1;--lila3:#BD9BE2;--piel:#DCC6F3;--morado:#6B48A0;
+  --lila:#E4D6F6;--lila2:#D8C6F1;--lila3:#BD9BE2;--piel:#F4BAC2;--piel2:#CF8893;--panza:#FBEEEA;--trazo:#0E0508;--morado:#6B48A0;
   --tinta:#1B0E29;--tinta2:#24123A;--tinta3:#3B2260;
   --rojo:#E12A1C;--rojo2:#B3170F;--oro:#FFC21A;--verde:#4F8A10;
   --papel:#FFFDF8;--papel2:#F8F3FD;--gris:#5E4F70;--raya:#E3D7F1;

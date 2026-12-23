@@ -22,7 +22,8 @@ html.quieta{overflow:hidden;padding-right:var(--sb,0)}
 .busca input::-webkit-search-cancel-button{display:none}
 .busca:focus-within{outline:4px solid var(--morado);outline-offset:3px}
 .busca .redondo{position:relative;z-index:4;width:42px;height:42px;margin-bottom:3px}
-.ph-z{position:absolute;right:-6px;bottom:31px;width:clamp(138px,40.5vw,196px);pointer-events:none}
+.ph-z{position:absolute;right:-4px;bottom:45px;width:clamp(120px,38.5vw,190px);pointer-events:none}
+@media (max-width:359px){.ph-s{max-width:9.4em}}
 .ph-p{position:relative;width:100%;transform-origin:50% 88%}
 .ph-l{display:none}
 .ph-p.piensa{animation:piensa .62s cubic-bezier(.4,0,.4,1)}
@@ -100,6 +101,8 @@ html.quieta{overflow:hidden;padding-right:var(--sb,0)}
 .pl-t small{display:block;margin-top:3px;color:var(--gris);font-size:.94rem;line-height:1.36}
 .pl .van{position:static;margin-right:-2px}
 .nadie{padding:34px 0;font-size:1.1rem;line-height:1.45;max-width:32em}
+/* mientras llega la carta, aparta el lugar para que el pie no brinque */
+@media (scripting:enabled){#menu>.nadie[role=status]{min-height:100vh}}
 .buscando .sec{padding-top:24px}
 .buscando .sec h2{font-size:2.6rem}
 
@@ -317,7 +320,7 @@ select.cp{padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmln
   .fotos{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}
   .ph h1{max-width:5.7em}
   .ph-s{max-width:none}
-  .ph-z{width:210px;right:0}
+  .ph-z{width:198px;right:0}
 }
 @media (min-width:900px){
   html{scroll-padding-top:140px}
@@ -333,10 +336,12 @@ select.cp{padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmln
   .ph-s{margin-top:24px;font-size:1.22rem}
   .ph-b{position:static;max-width:min(600px,46vw);margin-top:26px}
   .busca{height:70px;padding:0 12px 0 24px}.busca input{font-size:1.2rem}
-  .ph-z{right:calc(var(--lat) + 34px);bottom:-52px;width:clamp(250px,24vw,330px)}
-  .ph-l{display:block;position:absolute;filter:drop-shadow(0 9px 8px rgba(59,34,96,.3))}
-  .ph-l1{width:58%;left:-37%;top:12%;transform:rotate(-14deg)}
-  .ph-l2{width:35%;right:-22%;top:-13%;transform:rotate(9deg)}
+  /* el pulpito sentado en el agua; dos brazos (uno detrás y otro delante de cada platillo) los sostienen */
+  .ph-z{right:calc(var(--lat) + 74px);bottom:-91px;width:clamp(220px,22.6vw,345px)}
+  .ph-l{display:block;position:absolute}.ph-l1,.ph-l2{filter:drop-shadow(0 9px 8px rgba(59,34,96,.3))}
+  .ph-br{width:220%;max-width:none;left:-66.67%;top:-26.3%}
+  .ph-l1{width:58.67%;left:-62.67%;top:36.35%;transform:rotate(-10deg)}
+  .ph-l2{width:37.33%;left:106%;top:-.9%;transform:rotate(7deg)}
   .ph-a{margin-top:18px}
   .marea{height:66px}
   .cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:44px;align-items:start;padding-bottom:160px}

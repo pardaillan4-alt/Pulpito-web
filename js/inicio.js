@@ -81,7 +81,7 @@
     let P, desde;
     if (fila) { const d = v[1][0] - v[0][0], h = 26, [x, y] = v[2]; desde = .7; P = [[Math.min(izq, v[0][0] - d * .8), v[0][1] + 190], [v[0][0] - d * .36, v[0][1] + 46], [v[0][0], v[0][1]], [v[0][0] + d * .5, v[0][1] + h], [v[1][0], v[1][1]], [v[1][0] + d * .5, v[1][1] - h], [x, y], [x + d * .24, y + 27], ...rizo(x + d * .24 + 84, y - 46, 66, 78, -400, .26, 9)] }
     else { const a = v[1][1] - v[0][1], b = v[2][1] - v[1][1], [x, y] = v[2]; desde = .66; P = [[izq, v[0][1] - 20], [v[0][0] - 52, v[0][1] - 34], [v[0][0], v[0][1]], [v[0][0] + 7, v[0][1] + a * .5], [v[1][0], v[1][1]], [v[1][0] - 8, v[1][1] + b * .5], [x, y], ...rizo(x - 33, y + 62, 38, -4, 318, .4, 7)] }
-    Brazos.linea(svg, P, { g: k => g * (k < desde ? 1 - k * .22 : Brazos.punta(1, .11)((k - desde) / (1 - desde)) * (1 - desde * .22)), l: 1, sin: true });
+    Brazos.linea(svg, P, { g: k => g * (k < desde ? 1 - k * .22 : Brazos.punta(1, .11)((k - desde) / (1 - desde)) * (1 - desde * .22)), l: 1, libre: v.map(q => [q[0], q[1], q[2] * .54]) });
   }
   dibuja(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(dibuja); addEventListener("resize", () => { cancelAnimationFrame(dibuja.r); dibuja.r = requestAnimationFrame(dibuja) });
 

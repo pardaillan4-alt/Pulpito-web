@@ -1,5 +1,5 @@
 /* Los tentáculos del Pulpito.
-   Cada brazo es una línea de puntos: de ahí salen el cuerpo, la sombra, la panza blanca y las ventosas.
+   Cada brazo es una línea de puntos: de ahí salen el cuerpo, el brillo, la sombra, la panza crema y las ventosas, con los colores del logotipo.
    En la portada nacen de la tinta, suben y sostienen un platillo. Si la persona pidió «menos movimiento», quedan quietos. */
 (function () {
   "use strict";
@@ -10,14 +10,14 @@
      p = platillo (x, y centro; a ancho; r giro; en/sal = grados por donde entra y sale el brazo; v = sentido del rizo; copa = se abraza del tallo)
      riz = brazo libre que termina en rizo (x, y, radio, ángulo inicial, sentido) */
   const ESCENAS = {
-    movil: { w: 390, h: 446, pulpo: [196, 306, 196], brazos: [
+    movil: { w: 390, h: 446, pulpo: [196, 307, 190], brazos: [
       { b: [52, 480], via: [[14, 384], [18, 290]], g: 32, l: 1, p: { id: "tostada", x: 70, y: 126, a: 146, r: -8, en: 112, sal: -16, v: -1 } },
       { b: [338, 480], via: [[378, 392], [374, 300]], g: 32, l: -1, p: { id: "ostiones", x: 322, y: 162, a: 160, r: 6, en: 66, sal: 252, v: 1 } },
       { b: [146, 480], via: [[130, 430]], g: 30, l: -1, p: { id: "mojarra", x: 50, y: 330, a: 206, r: -9, en: 66, sal: -30, v: -1 } },
       { b: [262, 480], via: [[278, 426]], g: 30, l: 1, p: { id: "empanada", x: 344, y: 336, a: 132, r: 8, en: 142, sal: 212, v: 1 } },
       { b: [250, 480], via: [[292, 372], [262, 226]], g: 25, l: -1, atras: 1, p: { id: "vuelve-a-la-vida", copa: 1, x: 198, y: 90, a: 98, r: 6, v: -1 } }
     ] },
-    tableta: { w: 820, h: 570, pulpo: [410, 424, 268], brazos: [
+    tableta: { w: 820, h: 570, pulpo: [410, 412, 256], brazos: [
       { b: [120, 620], via: [[40, 500], [58, 356]], g: 46, l: 1, p: { id: "tostada", x: 132, y: 176, a: 214, r: -8, en: 108, sal: -18, v: -1 } },
       { b: [706, 620], via: [[784, 500], [764, 350]], g: 46, l: -1, p: { id: "ostiones", x: 690, y: 188, a: 232, r: 6, en: 70, sal: 200, v: 1 } },
       { b: [292, 620], via: [[272, 562]], g: 42, l: -1, p: { id: "mojarra", x: 132, y: 432, a: 320, r: -8, en: 60, sal: -32, v: -1 } },
@@ -25,7 +25,7 @@
       { b: [330, 620], via: [[262, 470], [292, 330]], g: 34, l: 1, atras: 1, p: { id: "vuelve-a-la-vida", copa: 1, x: 326, y: 150, a: 128, r: -4, v: 1 } },
       { b: [500, 620], via: [[562, 460], [540, 326]], g: 34, l: -1, atras: 1, p: { id: "coctel-camaron", copa: 1, x: 494, y: 158, a: 130, r: 8, v: -1 } }
     ] },
-    escritorio: { w: 1440, h: 820, pulpo: [720, 662, 322], brazos: [
+    escritorio: { w: 1440, h: 820, pulpo: [720, 645, 284], brazos: [
       { b: [60, 900], via: [[-40, 690], [-6, 470]], g: 64, l: 1, p: { id: "tostada", x: 132, y: 236, a: 272, r: -8, en: 112, sal: -20, v: -1 } },
       { b: [500, 900], via: [[420, 746], [412, 604]], g: 48, l: 1, p: { id: "vuelve-a-la-vida", copa: 1, x: 348, y: 388, a: 180, r: -5, v: 1 } },
       { b: [324, 900], via: [[318, 806]], g: 52, l: -1, p: { id: "mojarra", x: 158, y: 616, a: 428, r: -8, en: 62, sal: -34, v: -1 } },
@@ -54,25 +54,27 @@
   }
   const suave = p => { let d = "M" + f1(p[0][0]) + " " + f1(p[0][1]); for (let i = 1; i < p.length - 1; i++) d += "Q" + f1(p[i][0]) + " " + f1(p[i][1]) + " " + f1((p[i][0] + p[i + 1][0]) / 2) + " " + f1((p[i][1] + p[i + 1][1]) / 2); const z = p[p.length - 1]; return d + "L" + f1(z[0]) + " " + f1(z[1]) };
 
-  /* Dibuja un brazo. capas = [{X: trazos, a: desde, b: hasta}]; g(k) = grosor a lo largo (k de 0 a 1); l = lado de las ventosas */
-  function brazoEn(Q, g, l, capas, sinVentosas) {
+  /* Dibuja un brazo. capas = [{X: trazos, a: desde, b: hasta}]; g(k) = grosor a lo largo (k de 0 a 1); l = lado de las ventosas;
+     libre = [x, y, radio] de los lugares donde no van ventosas */
+  function brazoEn(Q, g, l, capas, libre) {
     const N = Q.length - 1, L = [0]; for (let i = 1; i <= N; i++) L.push(L[i - 1] + Math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1]));
     const T = L[N], W = L.map(x => g(x / T) / 2), nor = Q.map((q, i) => { const a = Q[Math.max(0, i - 1)], b = Q[Math.min(N, i + 1)], x = b[0] - a[0], y = b[1] - a[1], h = Math.hypot(x, y) || 1; return [-y / h, x / h] });
     const lado = (k, a, b) => { const r = []; for (let i = a; i <= b; i++) r.push([Q[i][0] + nor[i][0] * W[i] * k, Q[i][1] + nor[i][1] * W[i] * k]); if (a) r[0] = [(r[0][0] + r[1][0]) / 2, (r[0][1] + r[1][1]) / 2]; return r }, tapa = (k1, k2, a, b) => suave(lado(k1, a, b).concat(lado(k2, a, b).reverse())) + "Z";
     capas.forEach(({ X, a, b }) => {
-      X.cuerpo.setAttribute("d", tapa(1, -1, a, b)); X.sombra.setAttribute("d", tapa(-l, -l * .42, a, b)); X.panza.setAttribute("d", tapa(l, l * .1, a, b)); X.borde.setAttribute("d", suave(lado(1, a, b).concat(lado(-1, a, b).reverse())));
+      X.cuerpo.setAttribute("d", tapa(1, -1, a, b)); X.brillo.setAttribute("d", tapa(-l, -l * .68, a, b)); X.sombra.setAttribute("d", tapa(l * .24, -l * .2, a, b)); X.panza.setAttribute("d", tapa(l, l * .16, a, b)); X.borde.setAttribute("d", suave(lado(1, a, b).concat(lado(-1, a, b).reverse())));
       let v = "", s = L[0] + W[0] * .6; const ini = L[a], fin = Math.min(L[b], T * .965);
-      if (!sinVentosas) for (let i = 1; i <= N && s < fin; i++) while (L[i] >= s && s < fin) {
-        const k = (s - L[i - 1]) / (L[i] - L[i - 1] || 1), w = W[i - 1] + (W[i] - W[i - 1]) * k, r = w * .3;
-        if (s >= ini - r && r > 1.1) { const x = Q[i - 1][0] + (Q[i][0] - Q[i - 1][0]) * k + nor[i][0] * w * .55 * l, y = Q[i - 1][1] + (Q[i][1] - Q[i - 1][1]) * k + nor[i][1] * w * .55 * l; v += `M${f1(x - r)} ${f1(y)}a${f1(r)} ${f1(r)} 0 1 0 ${f1(2 * r)} 0a${f1(r)} ${f1(r)} 0 1 0 ${f1(-2 * r)} 0` }
-        s += Math.max(5, w * 1);
+      for (let i = 1; i <= N && s < fin; i++) while (L[i] >= s && s < fin) {
+        /* ventosas ovaladas, acostadas a lo largo del brazo, como en el logotipo */
+        const k = (s - L[i - 1]) / (L[i] - L[i - 1] || 1), w = W[i - 1] + (W[i] - W[i - 1]) * k, r = w * .34, q = w * .25;
+        if (s >= ini - r && q > 1.1) { const u = nor[i][1], z = -nor[i][0], x = Q[i - 1][0] + (Q[i][0] - Q[i - 1][0]) * k + nor[i][0] * w * .58 * l, y = Q[i - 1][1] + (Q[i][1] - Q[i - 1][1]) * k + nor[i][1] * w * .58 * l, e = `a${f1(r)} ${f1(q)} ${Math.round(Math.atan2(z, u) / R)} 1 0 `; if (!libre || !libre.some(c => Math.hypot(x - c[0], y - c[1]) < c[2] + r)) v += `M${f1(x - u * r)} ${f1(y - z * r)}${e}${f1(2 * u * r)} ${f1(2 * z * r)}${e}${f1(-2 * u * r)} ${f1(-2 * z * r)}` }
+        s += Math.max(5.5, w * 1.22);
       }
       X.vent.setAttribute("d", v);
     });
     return { L, W, nor };
   }
   const trazo = (g, c) => { const e = document.createElementNS(NS, "path"); e.setAttribute("class", c); g.appendChild(e); return e };
-  const capa = padre => { const g = document.createElementNS(NS, "g"); padre.appendChild(g); return { g, cuerpo: trazo(g, "bz-c"), sombra: trazo(g, "bz-s"), panza: trazo(g, "bz-p"), vent: trazo(g, "bz-v"), borde: trazo(g, "bz-b") } };
+  const capa = padre => { const g = document.createElementNS(NS, "g"); padre.appendChild(g); return { g, cuerpo: trazo(g, "bz-c"), brillo: trazo(g, "bz-l"), sombra: trazo(g, "bz-s"), panza: trazo(g, "bz-p"), vent: trazo(g, "bz-v"), borde: trazo(g, "bz-b") } };
   const punta = (g0, min) => k => g0 * (Math.pow(1 - k, .72) * (1 - min) + min) * (k > .93 ? Math.sqrt(Math.max(0, (1 - k) / .07)) * .75 + .25 : 1);
 
   /* puntos con los que el brazo agarra el plato, relativos a su centro */
@@ -119,7 +121,7 @@
 
     function pinta(t) {
       B.forEach((o, i) => { o.alza += ((i == activo ? 1 : 0) - o.alza) * (quieto.matches ? 1 : .09); const c = mueve(o, t); if (i == activo) { meta = c; if (rot && o.el) { const p = o.d.p, h = p.a * RAZON[p.id]; rot.style.transform = `translate(${f1(c[0])}px,${f1(c[1] + h * (p.copa ? .5 : .36))}px)` } } });
-      if (pupila && E) { const m = activo >= 0 ? meta : null, dx = m ? m[0] - E.pulpo[0] : 0, dy = m ? m[1] - E.pulpo[1] : 0, h = Math.hypot(dx, dy) || 1, k = quieto.matches ? 1 : .1; ojo[0] += ((m ? dx / h * 9 : 0) - ojo[0]) * k; ojo[1] += ((m ? dy / h * 9 : 0) - ojo[1]) * k; pupila.setAttribute("transform", `translate(${f1(ojo[0])} ${f1(ojo[1])})`) }
+      if (pupila && E) { const m = activo >= 0 ? meta : null, dx = m ? m[0] - E.pulpo[0] : 0, dy = m ? m[1] - E.pulpo[1] : 0, h = Math.hypot(dx, dy) || 1, k = quieto.matches ? 1 : .1; /* en el logotipo mira hacia abajo a la derecha: hacia allá le queda menos blanco para moverse */ ojo[0] += (dx / h * (dx > 0 ? 4 : 9) - ojo[0]) * k; ojo[1] += (dy / h * (dy > 0 ? 4 : 8) - ojo[1]) * k; pupila.setAttribute("transform", `translate(${f1(ojo[0])} ${f1(ojo[1])})`) }
     }
     /* un vaivén lento no necesita 60 cuadros por segundo; en celulares lentos baja solo el ritmo */
     let ult = 0, raf = 0, lento = 0;
@@ -153,7 +155,7 @@
   }
 
   /* Un tentáculo quieto que pasa por los puntos que se le den (lo usan los pasos para pedir). */
-  function linea(svg, P, op) { svg.textContent = ""; const { Q } = curva(P, 14); return brazoEn(Q, op.g, op.l || 1, [{ X: capa(svg), a: 0, b: Q.length - 1 }], op.sin) }
+  function linea(svg, P, op) { svg.textContent = ""; const { Q } = curva(P, 14); return brazoEn(Q, op.g, op.l || 1, [{ X: capa(svg), a: 0, b: Q.length - 1 }], op.libre) }
 
   window.Brazos = { crea, linea, punta };
 })();

@@ -12,7 +12,7 @@
 .escena{position:relative;width:100%;height:calc(446*var(--u));margin-top:4px}
 .escena:not(.lista) .plato,.escena:not(.lista) .rotulo{visibility:hidden}
 .escena:not(.lista) .lienzo{width:100%;height:100%;transform:none;left:0}
-.escena:not(.lista) .pulpo{left:50%;top:calc(306*var(--u));width:calc(196*var(--u))}
+.escena:not(.lista) .pulpo{left:50%;top:calc(307*var(--u));width:calc(190*var(--u))}
 .lienzo{position:absolute;left:0;top:0;width:390px;height:446px;transform:scale(var(--esc,1));transform-origin:0 0}
 .br{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .br-atras{z-index:1}.br-frente{z-index:3}
@@ -26,12 +26,12 @@
 .plato:focus-visible{outline-offset:-4px;border-radius:30px}
 .pulpo{position:absolute;z-index:4;transform:translate(-50%,-50%);pointer-events:none}
 .pulpo svg{width:100%;height:auto;overflow:visible}
-.parpado{transform:translateY(-84px);animation:parpadea 5.2s infinite}
-.gorro,.paliacate,.sables{transform-origin:208px 230px;animation:cabecea 6s ease-in-out infinite alternate}
-@keyframes parpadea{0%,93%,100%{transform:translateY(-84px)}96%,97%{transform:translateY(-6px)}}
-@keyframes cabecea{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
-.bz-c{fill:var(--piel)}.bz-s{fill:var(--lila3)}.bz-p{fill:#FBF5FF}.bz-v{fill:#fff;stroke:#8A64B8;stroke-width:2}.bz-b{fill:none;stroke:var(--tinta);stroke-width:5.5;stroke-linejoin:round;stroke-linecap:round}
-[data-escena=movil] .bz-b{stroke-width:4.4}[data-escena=movil] .bz-v{stroke-width:1.4}
+.parpado{transform:translateY(-78px);animation:parpadea 5.2s infinite}
+.gorro,.paliacate{transform-origin:500px 540px;animation:cabecea 6s ease-in-out infinite alternate}
+@keyframes parpadea{0%,93%,100%{transform:translateY(-78px)}96%,97%{transform:translateY(9px)}}
+@keyframes cabecea{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+.bz-c{fill:var(--piel)}.bz-l{fill:#FDE8ED}.bz-s{fill:var(--piel2)}.bz-p{fill:var(--panza)}.bz-v{fill:#FFFBF9;stroke:var(--trazo);stroke-width:1.8}.bz-b{fill:none;stroke:var(--trazo);stroke-width:4.2;stroke-linejoin:round;stroke-linecap:round}
+[data-escena=movil] .bz-b{stroke-width:2.9}[data-escena=movil] .bz-v{stroke-width:1.15}.camino .bz-v{stroke-width:2.3}
 /* ---------- lotería ---------- */
 .loteria{position:relative;background:var(--tinta);color:var(--papel);padding:54px 0 64px;overflow-x:clip}
 #t-lot{font-size:clamp(3.1rem,14.2vw,8.8rem)}
@@ -132,7 +132,7 @@ a.pl-n:hover .mas{background:var(--oro);transform:scale(1.14) rotate(90deg)}
 .pano .bts{margin-top:26px}
 
 /* ---------- visítanos ---------- */
-.visita{position:relative;margin-top:-14px;background:var(--lila);padding:84px 0 210px;overflow:hidden}
+.visita{position:relative;margin-top:-14px;background:var(--lila);padding:84px 0 224px;overflow:hidden}
 .visita-g{display:grid;gap:30px}
 .dato{display:grid;gap:18px;margin-top:24px}
 .dato dt{font-weight:700;color:var(--morado)}
@@ -142,7 +142,7 @@ a.pl-n:hover .mas{background:var(--oro);transform:scale(1.14) rotate(90deg)}
 .mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .mapa-p{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;font-weight:700;background:repeating-radial-gradient(circle at 50% 46%,#D8E8EE 0 26px,#C7DDE6 26px 29px)}
 
-.asoma{position:absolute;right:max(8px,calc(50vw - 640px));bottom:-42px;width:220px;height:auto}
+.asoma{position:absolute;right:max(8px,calc(50vw - 640px));bottom:-24px;width:208px;height:auto}
 
 /* ---------- barra del celular ---------- */
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr 1.42fr 1fr 1fr;align-items:end;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--papel);border-top:3px solid var(--tinta)}
@@ -154,7 +154,7 @@ a.pl-n:hover .mas{background:var(--oro);transform:scale(1.14) rotate(90deg)}
 
 @media (min-width:620px){
   .hero{--u:calc(100vw/820)}.escena{height:calc(570*var(--u))}
-  .escena:not(.lista) .pulpo{top:calc(424*var(--u));width:calc(268*var(--u))}
+  .escena:not(.lista) .pulpo{top:calc(412*var(--u));width:calc(256*var(--u))}
   .tabla{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px}
   .lc-t{font-size:1.7rem}.lc-v{font-size:.95rem}
   .dicho h1{font-size:min(17.6vw,7.4rem)}
@@ -188,8 +188,8 @@ a.pl-n:hover .mas{background:var(--oro);transform:scale(1.14) rotate(90deg)}
   .camino li:nth-child(2) .vent{margin-top:0}
   .camino h3{margin-top:34px;font-size:1.5rem;padding:0}
   .pano .bts{margin-top:40px}
-  .visita{padding:130px 0 270px}
-  .asoma{width:330px;bottom:-128px}
+  .visita{padding:130px 0 306px}
+  .asoma{width:304px;bottom:-54px}
   .visita-g{grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
   .mapa{aspect-ratio:1.12}
 }
@@ -197,7 +197,7 @@ a.pl-n:hover .mas{background:var(--oro);transform:scale(1.14) rotate(90deg)}
   /* el título crece y se encoge junto con los platos */
   .hero{--u:min(calc(100vw/1440),calc(clamp(620px,100vh,1040px)/820));height:max(620px,min(100vh,1040px));height:max(620px,min(100svh,1040px))}
   .escena{position:absolute;inset:0;height:auto;margin:0}
-  .escena:not(.lista) .pulpo{top:calc(100% - 158*var(--u));width:calc(322*var(--u))}
+  .escena:not(.lista) .pulpo{top:calc(100% - 175*var(--u));width:calc(284*var(--u))}
   .lienzo{left:50%;top:auto;bottom:0;width:1440px;height:820px;transform:translateX(-50%) scale(var(--esc,1));transform-origin:50% 100%}
   .dicho{position:absolute;left:0;right:0;top:78px;bottom:calc(322*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;pointer-events:none}
   .dicho>*{pointer-events:auto}
@@ -215,7 +215,7 @@ a.pl-n:hover .mas{background:var(--oro);transform:scale(1.14) rotate(90deg)}
   .lc-p{font-size:1.3rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .parpado,.gorro,.paliacate,.sables,.mesa[open] .mesa-t{animation:none}
+  .parpado,.gorro,.paliacate,.mesa[open] .mesa-t{animation:none}
   .js .reparte .lc,.js .reparte.ya .lc{opacity:1;transform:none;transition:none}
   .lc>a,.lc>button,.lc-f,.mas,.rotulo b{transition:none!important}
 }
