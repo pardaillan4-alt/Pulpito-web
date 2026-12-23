@@ -54,6 +54,8 @@
 .lc-dorso .lc-m{background:var(--rojo) url(../img/paliacate.svg) 50% 50%/130px}
 .lc-dorso .lc-m::before{content:"";position:absolute;inset:9px;border:3px solid var(--papel);border-radius:6px}
 .lc-dorso .got{position:relative;padding:.18em .5em .3em;border:3px solid var(--tinta);border-radius:12px;background:var(--papel);color:var(--tinta);font-size:3.6rem}
+/* en celular son 15 cartas en 2 columnas: La Suerte llena el último renglón */
+@media (max-width:619px){.lc-dorso{grid-column:1/-1}.lc-dorso .lc-m{aspect-ratio:2/1}.baraja .lc-f{max-width:52%}}
 .lc-pulpo img{width:92%;height:auto}
 .lc-pulpo .lc-m{background:repeating-conic-gradient(from 0deg at 50% 60%,var(--lila) 0 11.25deg,var(--lila2) 11.25deg 22.5deg);place-items:end center}
 /* las cartas se reparten al llegar */
@@ -208,7 +210,7 @@ a.pl-n:hover .mas{background:var(--oro);transform:scale(1.14) rotate(90deg)}
   .rotulo b{font-size:1.12rem}
 }
 @media (min-width:1100px){
-  .tabla{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px}
+  .tabla{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 20px}
   .loteria .env,.completa .env{--ancho:1320px}
   .cat-l{columns:2;column-gap:52px}
   .lc-t{font-size:1.55rem}.lc-v{font-size:.92rem}

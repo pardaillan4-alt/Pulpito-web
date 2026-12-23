@@ -220,7 +220,7 @@
       h.q = l.q; h.c = l.c || ""; l.ms.forEach(m => h.ms.add(m));
       if (h.par) h.par.fil.forEach((r, i) => [1, 2].forEach(k => { if (r[k] == x.v[l.vi].l) { h.fi = i; h.co = k - 1 } }));
       else { h.r = h.R.findIndex(r => r.x.n == l.n && r.vi == l.vi && r.ms.every(m => l.ms.includes(m))); if (h.r < 0) h.r = null; else h.R[h.r].ms.forEach(m => h.ms.delete(m)) }
-    } else if (h.R.length == 1) h.r = 0;
+    } else if (h.R.length == 1) h.r = 0; else if (op.pre) { const k = h.R.findIndex(r => !r.a && C.slug(r.t) == op.pre); if (k >= 0) { h.r = k; const m = op.mas && (x.m || []).find(m => !m.a && C.slug(m.l) == op.mas); if (m) h.ms.add(m.l) } }
     pintaHoja(); abreV(hoja); const s = $(".hj-s", hoja); if (s) s.scrollTop = 0; hoja.scrollTop = 0;
   }
   const base = h => { if (h.par) { if (h.fi == null || h.co == null) return null; const x = h.f.xs[0], vi = x.v.findIndex(v => v.l == h.par.fil[h.fi][h.co + 1]); return vi < 0 || x.v[vi].a ? null : { x, vi, ms: [] } } const r = h.R[h.r]; return r && !r.a ? r : null };
@@ -264,10 +264,13 @@
       return campo("g" + i, g.q, O, { uno: g.uno, nota: g.nota, opc: !g.min && !g.nada && !g.nota, pild: 1 });
     }).join("");
   }
+  /* foto de la ficha; si el tamaño o el estilo escogido tiene la suya (fv), se enseña esa */
+  function fotoN(h) { const b = base(h), v = b && info(b.x.n).fv; return (v && (v[b.ms[0]] || v[b.x.v[b.vi].l])) || h.f.f }
+  function fotoH(h) { const f = h.foto = fotoN(h); return f ? `<span class="hj-i${info(h.f.xs[0].n).copa ? " copa" : C.medida(f) > 1.7 ? " larga" : ""}">${C.foto(f, { raiz: RAIZ, claro: true, sizes: "(min-width:1000px) 440px, 78vw", lazy: false })}</span>` : "" }
   function pintaHoja() {
     const h = H, f = h.f, t = tono(f), l = C.cartaDe(f.xs[0].n), ej = { "Bebidas": "Ej. sin hielo", "Caldos": "Ej. bien caliente, limones aparte", "Postres": "Ej. la crema aparte" }[f.c] || "Ej. bien dorado, salsa aparte";
-    hoja.innerHTML = `<div class="hj${f.f ? " con-foto" : ""}"><div class="hj-s"><div class="hj-f c-${t.c} m-${t.m}">${f.f ? `<span class="hj-i${info(f.xs[0].n).copa ? " copa" : C.medida(f.f) > 1.7 ? " larga" : ""}">${C.foto(f.f, { raiz: RAIZ, claro: true, sizes: "(min-width:1000px) 440px, 78vw", lazy: false })}</span>` : ""}</div>
-<div class="hj-d">${h.azar ? '<p class="azar-t">El pulpito escogió:</p>' : ""}<h2 class="got" id="hj-t" tabindex="-1">${esc(f.t)}</h2>${f.d ? `<p class="hj-p">${esc(f.d)}</p>` : ""}${l ? `<p class="hj-v">«${esc(l.v)}»</p>` : ""}
+    hoja.innerHTML = `<div class="hj${f.f ? " con-foto" : ""}"><div class="hj-s"><div class="hj-f c-${t.c} m-${t.m}">${fotoH(h)}</div>
+<div class="hj-d">${h.azar ? '<p class="azar-t">El pulpito escogió:</p>' : ""}<h2 class="got" id="hj-t" tabindex="-1">${esc(f.t)}</h2>${f.d ? `<p class="hj-p">${esc(f.d)}</p>` : ""}${l && !l.es && !l.solo ? `<p class="hj-v">«${esc(l.v)}»</p>` : ""}
 <div id="hj-1">${primeras(h)}</div><div id="hj-2">${segundas(h)}</div>
 <label class="cp-l" for="hj-c">¿Algo más que debamos saber? <small>Opcional</small></label><input class="cp" id="hj-c" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="${ej}" value="${esc(h.c)}"></div></div>
 <div class="hj-pie">${h.lista ? "" : `<span class="paso"><button type="button" data-q="-1" aria-label="Uno menos">${ICO.menos}</button><output id="hj-q" aria-label="Cantidad">${h.q}</output><button type="button" data-q="1" aria-label="Uno más">${ICO.mas}</button></span>`}<button type="button" class="bt" id="hj-ok"></button></div>
@@ -286,7 +289,7 @@
     if (i.name == "r") h.r = +i.value; else if (i.name == "f") h.fi = +i.value; else if (i.name == "k") h.co = +i.value;
     else { const g = h.G[+i.name.slice(1)]; if (g.uno) g.ops.forEach(o => h.ms.delete(o.l)); if (i.value) i.checked ? h.ms.add(i.value) : h.ms.delete(i.value) }
     if (/^[rfk]$/.test(i.name)) {
-      $("#hj-2", hoja).innerHTML = segundas(h);
+      $("#hj-2", hoja).innerHTML = segundas(h); if (fotoN(h) != h.foto) $(".hj-f", hoja).innerHTML = fotoH(h);
       if (h.par) { /* los precios de cada pregunta dependen de la otra */ const y = document.createElement("div"); y.innerHTML = primeras(h); ["f", "k"].forEach(k => { const A = $$(`#gp-${k} .op`, hoja), B = $$(`#gp-${k} .op`, y); A.forEach((a, n) => { const pa = $(".op-c", a), pb = $(".op-c", B[n]); if (pa.innerHTML != pb.innerHTML) pa.innerHTML = pb.innerHTML; $("input", a).disabled = $("input", B[n]).disabled }) }); if (h.co != null && !base(h)) { h.co = null; $$('[name="k"]', hoja).forEach(r => r.checked = false) } }
       if (!ancha.matches) { const gps = $$(".gp", hoja), s = gps[gps.indexOf(gp) + 1]; /* asoma la siguiente pregunta */ if (s) { const c = $(".hj-s", hoja), y = s.getBoundingClientRect(), z = c.getBoundingClientRect(); if (y.top > z.bottom - 90) c.scrollBy({ top: y.top - z.bottom + Math.min(200, y.height), behavior: quieto.matches ? "auto" : "smooth" }) } }
     }
@@ -485,7 +488,7 @@ ${malo ? "" : `<ol class="sg-c" aria-label="Avance del pedido">${["Enviado", "Ac
   acomoda();
   const g = lee("pw_ped", null); if (g && g.id && Date.now() - (+g.at || 0) < 8 * 3600e3) { S.ped = Object.assign({ est: "nuevo" }, g); vista("pedido"); consulta() } else document.body.dataset.vista = "menu";
   const cache = C.guardado(), liga = (() => { try { return decodeURIComponent(location.hash.slice(1)) } catch (e) { return "" } })(); let abrio = false;
-  const deLiga = () => { if (abrio || !liga || !S.mn) return; abrio = true; const f = fichaId(liga); if (f) { if (S.ped) vista("menu"); history.replaceState(null, "", location.pathname + location.search); const e = $(`[data-abre="${f.id}"]`); if (e) e.scrollIntoView({ block: "center", behavior: "instant" }); abre(f) } else if (document.getElementById(liga)) irA(liga) };
+  const deLiga = () => { if (abrio || !liga || !S.mn) return; abrio = true; const [id, pre, mas] = liga.split("/"), f = fichaId(id); if (f) { if (S.ped) vista("menu"); history.replaceState(null, "", location.pathname + location.search); const e = $(`[data-abre="${f.id}"]`); if (e) e.scrollIntoView({ block: "center", behavior: "instant" }); abre(f, { pre, mas }) } else if (document.getElementById(liga)) irA(liga) };
   (async () => {
     /* primero lo que ya esté a la mano, para que la carta aparezca al instante; luego, lo de este momento */
     if (cache) pone(cache.d, false); else { const r = fetch(RAIZ + "datos/menu.json").then(r => r.json()).then(d => { if (!S.mn) pone(d, false) }).catch(() => { }); await Promise.race([r, new Promise(s => setTimeout(s, 1500))]) }

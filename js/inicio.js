@@ -14,40 +14,40 @@
   estado(); setInterval(estado, 60e3);
 
   /* ---------- lotería ---------- */
-  const tabla = $("#tabla"), mesa = $("#mesa"), mesaT = $("#mesa-t"), OP = { "Consomé": "50% 66%", "Mojarra": "50% 50%", "Ostiones": "50% 74%", "Cóctel de camarón": "50% 45%", "Vuelve a la vida": "40% 62%", "Tostada": "50% 60%", "Sincronizadas": "50% 64%" };
+  const tabla = $("#tabla"), mesa = $("#mesa"), mesaT = $("#mesa-t"), OP = { "Consomé": "50% 66%", "Mojarra": "50% 50%", "Ostiones": "50% 74%", "Cóctel de camarón": "50% 45%", "Vuelve a la vida": "40% 62%", "Tostada": "50% 60%", "Sincronizadas": "50% 64%", "Especial de mariscos": "50% 62%", "Camarones": "50% 58%", "Camarones empanizados": "50% 62%" };
   if (tabla) { if (!quieto.matches && "IntersectionObserver" in window) { const o = new IntersectionObserver(x => { if (x.some(y => y.isIntersecting)) { tabla.classList.add("ya"); o.disconnect(); setTimeout(() => tabla.classList.remove("reparte", "ya"), 1700) } }, { rootMargin: "0px 0px -18% 0px" }); o.observe(tabla) } else tabla.classList.remove("reparte") }
 
   function saca(n) {
-    const l = C.cartaDe(n), x = mn && mn.it.find(y => y.n == n); if (!l || !x) return false;
-    const i = C.info(n), p = C.precioDe(mn, l), vs = x.v.filter(v => v.p > 0), mas = vs.length > 5;
-    mesaT.innerHTML = `<div class="mesa-f"><img src="fotos/${i.f}-mesa-1200.webp" alt="Foto de ${C.esc(i.t.toLowerCase())}" style="--op:${OP[n] || "50% 58%"}"><b class="lc-p">${p.a ? "Agotado" : C.pesos(p.p)}</b></div>
+    const l = C.cartaDe(n), x = l && mn && mn.it.find(y => y.n == l.n); if (!x) return false;
+    const i = C.info(l.n), p = C.precioDe(mn, l), vs = x.v.filter(v => v.p > 0), mas = vs.length > 5;
+    mesaT.innerHTML = `<div class="mesa-f"><img src="fotos/${l.f || i.f}-mesa-1200.webp" alt="Foto de ${C.esc((l.k || (l.es ? i.t + " " + C.ESTILOS[l.es] : l.solo ? C.nomV(l.n, l.va) : i.t)).toLowerCase())}" style="--op:${OP[n] || "50% 58%"}"><b class="lc-p">${p.a ? "Agotado" : C.pesos(p.p)}</b></div>
 <div class="mesa-d"><h3 class="got" id="mesa-n">${C.esc(l.t)}</h3><p class="verso">${C.esc(l.v)}</p>
-<ul>${vs.slice(0, mas ? 4 : 5).map(v => `<li class="fila"><span>${C.esc(C.nomV(n, v.l) || i.t)}</span><i class="pts" aria-hidden="true"></i>${v.a ? '<i class="ago">Agotado</i>' : `<b>${C.pesos(v.p)}</b>`}</li>`).join("")}${mas ? `<li class="fila"><span>Y ${vs.length - 4} opciones más</span></li>` : ""}</ul>
-<div class="bts">${p.a ? "" : `<a class="bt" href="pedir/#${i.id}">Pedir</a>`}<button type="button" class="bt bt-claro" data-otra>Otra carta</button></div></div>
+<ul>${vs.slice(0, mas ? 4 : 5).map(v => `<li class="fila"><span>${C.esc(l.es && !v.l ? i.t + " " + C.minus(C.ESTILOS[l.es]) : C.nomV(l.n, v.l) || i.t)}</span><i class="pts" aria-hidden="true"></i>${v.a ? '<i class="ago">Agotado</i>' : `<b>${C.pesos(v.p)}</b>`}</li>`).join("")}${mas ? `<li class="fila"><span>Y ${vs.length - 4} opciones más</span></li>` : ""}</ul>
+<div class="bts">${p.a ? "" : `<a class="bt" href="pedir/#${C.ligaDe(l)}">Pedir</a>`}<button type="button" class="bt bt-claro" data-otra>Otra carta</button></div></div>
 <button type="button" class="mesa-x" data-cierra aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
     mesaT.style.animation = "none"; void mesaT.offsetWidth; mesaT.style.animation = "";
     if (!mesa.open) mesa.showModal(); ult = n; return true;
   }
   let ult = "", girando = 0;
-  const azar = () => { const L = C.LOTERIA.filter(l => l.n != ult && !((C.precioDe(mn, l) || { a: 1 }).a)); return L[Math.floor(Math.random() * L.length)] };
+  const azar = () => { const L = C.LOTERIA.filter(l => C.clave(l) != ult && !((C.precioDe(mn, l) || { a: 1 }).a)); return L[Math.floor(Math.random() * L.length)] };
   function suerte() {
     if (girando || !mn) return; const fin = azar(); if (!fin) return;
     const cs = $$("[data-carta]", tabla), li = n => cs.find(a => a.dataset.carta == n);
-    if (quieto.matches || !cs.length) return saca(fin.n);
+    if (quieto.matches || !cs.length) return saca(C.clave(fin));
     /* las cartas se barajan sobre «La Suerte», que es donde el cliente está mirando */
     const sobre = document.createElement("span"), pasos = 10, antes = () => $$(".gira", tabla).forEach(e => e.classList.remove("gira")); let k = 0;
     girando = 1; $("#suerte .lc-m").appendChild(sobre);
     (function sig() {
-      antes(); const c = k >= pasos ? li(fin.n) : cs[(k * 3 + 1) % cs.length];
+      antes(); const c = k >= pasos ? li(C.clave(fin)) : cs[(k * 3 + 1) % cs.length];
       if (c) { c.parentNode.classList.add("gira"); const m = $(".lc-m", c); sobre.className = m.className.replace("lc-m", "baraja"); sobre.textContent = ""; sobre.appendChild($(".lc-f", m).cloneNode(true)) }
-      if (k++ >= pasos) return setTimeout(() => { antes(); sobre.parentNode.removeChild(sobre); girando = 0; saca(fin.n) }, 460);
+      if (k++ >= pasos) return setTimeout(() => { antes(); sobre.parentNode.removeChild(sobre); girando = 0; saca(C.clave(fin)) }, 460);
       setTimeout(sig, 64 + k * k * 1.9);
     })();
   }
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-carta]"); if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && saca(a.dataset.carta)) return e.preventDefault();
     if (e.target.closest("#suerte")) return suerte();
-    if (e.target.closest("[data-otra]")) { const o = azar(); return o && saca(o.n) }
+    if (e.target.closest("[data-otra]")) { const o = azar(); return o && saca(C.clave(o)) }
     if (e.target.closest("[data-cierra]") || e.target == mesa || (mesa.open && e.target.classList.contains("mesa-c"))) mesa.close();
   });
 

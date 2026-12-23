@@ -12,7 +12,8 @@
     LLAVE = "AIzaSyC4DpdS49DUpKBT2agRdLaS-na9vBh0DGY"; /* llave pública de la web de Firebase (la misma que ya usa la página del punto de venta); no es una contraseña */
 
   /* n = nombre exacto en el punto de venta (no cambiar) · id = liga corta · t = como lo ve el cliente
-     d = descripción · f = foto recortada · v = nombre bonito de cada variante · vd = descripción de una variante */
+     d = descripción · f = foto recortada · v = nombre bonito de cada variante · vd = descripción de una variante
+     fv = foto propia de un tamaño o estilo (nombre exacto del punto de venta): sale al escogerlo en pedidos */
   const PLATILLOS = {
     "Pescadito": { id: "pescadito", t: "Pescadito", d: "Tira de pescado rebozada y frita." },
     "Orden de dos pescaditos": { id: "dos-pescaditos", t: "Orden de dos pescaditos", d: "Dos tiras de pescado, rebozadas y fritas." },
@@ -23,7 +24,7 @@
     "Tostada": { id: "tostada", t: "Tostada", f: "tostada", d: "Con mayonesa, pico de gallo, lechuga y aguacate." },
     "Empanada": { id: "empanada", t: "Empanada", f: "empanada", d: "Frita, con mayonesa, cebolla, cilantro y aguacate." },
     "Orden de": { id: "complementos", t: "Complementos", d: "Para acompañar." },
-    "Cóctel de camarón": { id: "coctel-de-camaron", t: "Cóctel de camarón", c: "Camarón", f: "coctel-camaron", copa: 1, d: "Con salsa de cóctel, cebolla, cilantro, aguacate y aceite de olivo." },
+    "Cóctel de camarón": { id: "coctel-de-camaron", t: "Cóctel de camarón", c: "Camarón", f: "coctel-camaron", fv: { "Bola": "coctel-bola" }, copa: 1, d: "Con salsa de cóctel, cebolla, cilantro, aguacate y aceite de olivo." },
     "Cóctel campechano": { id: "coctel-campechano", t: "Cóctel campechano", c: "Campechano", d: "Tú armas la mezcla: camarón, pulpo, ostión, ceviche, jaiba, caracol o surimi." },
     "Cóctel de ceviche": { id: "coctel-de-ceviche", t: "Cóctel de ceviche", c: "Ceviche", d: "Pescado curtido en limón, con salsa de cóctel, cebolla, cilantro y aguacate." },
     "Cóctel de jaiba": { id: "coctel-de-jaiba", t: "Cóctel de jaiba", c: "Jaiba", d: "Con salsa de cóctel, cebolla, cilantro, aguacate y aceite de olivo." },
@@ -40,7 +41,7 @@
       vd: { "De mariscos": "Pescado, almeja, camarón, pulpo, surimi, caracol, calamar, jaiba y ostión", "De tortilla marisqueña": "Camarón, pulpo, surimi, queso Oaxaca, aguacate y crema" } },
     "Mojarra": { id: "mojarra", t: "Mojarra", f: "mojarra", d: "Con arroz y ensalada.",
       vd: { "Rellena": "Pulpo, camarón y surimi, empapelada con jitomate, cebolla y epazote" } },
-    "Camarones": { id: "camarones", t: "Camarones", d: "Casi todos van con arroz y ensalada; los empanizados, también con papas.",
+    "Camarones": { id: "camarones", t: "Camarones", f: "camarones-diabla", fv: { "Empanizados": "camarones-empanizados" }, d: "Casi todos van con arroz y ensalada; los empanizados, también con papas.",
       v: { "": "Al gusto", "Combinado": "Combinados", "Hawaiana": "A la hawaiana" },
       vd: { "Brochetas": "Con plátano, cebolla morada, jitomate, apio y morrón", "Hawaiana": "Tocino, piña, cilantro y salsa de durazno", "Reyna": "Rellenos de queso Oaxaca y envueltos en tocino, con arroz" } },
     "Pulpo": { id: "pulpo", t: "Pulpo", d: "" },
@@ -51,7 +52,7 @@
     "Arroz": { id: "arroz", t: "Arroz", f: "arroz-platano",
       vd: { "Con mariscos": "Camarón, pulpo, surimi, almejas y jaiba", "A la tumbada": "Camarón, calamar, pulpo, caracol y almejas, con rajas y epazote" } },
     "Alambre": { id: "alambre", t: "Alambre", d: "Con tocino, queso y morrón." },
-    "Especial de mariscos": { id: "especiales", t: "Especiales de mariscos",
+    "Especial de mariscos": { id: "especiales", t: "Especiales de mariscos", f: "queso-fundido",
       v: { "Encazuelada": "Encazuelada de mariscos", "Omelet": "Omelet de mariscos", "Ensalada": "Ensalada de mariscos", "Espagueti": "Espagueti a la marinera", "Queso fundido": "Queso fundido con mariscos" },
       vd: { "Queso fundido": "Con pulpo, camarón y tortillas de harina", "Encazuelada": "Pescado, ostión, calamar, caracol, pulpo, almejas y camarón gratinados", "Omelet": "Relleno de pulpo, camarón y surimi" } },
     "Jaibas": { id: "jaibas", t: "Jaibas" },
@@ -141,7 +142,8 @@
   function desde(x) { const p = disp(x).map(v => v.p).filter(p => p > 0); return p.length ? { min: Math.min(...p), varios: new Set(p).size > 1 } : { min: 0, varios: false } }
 
   /* foto recortada con tamaños para cada pantalla */
-  const FOTOS = { "tostada": [1100, 1070], "ostiones": [1100, 769], "mojarra": [1100, 526], "empanada": [1100, 858], "quesadillas": [1100, 906], "sincronizadas": [1100, 845], "arroz-platano": [1100, 970], "consome": [1094, 1072], "vuelve-a-la-vida": [674, 1088], "coctel-camaron": [692, 1100] };
+  const FOTOS = { "tostada": [1100, 1070], "ostiones": [1100, 769], "mojarra": [1100, 526], "empanada": [1100, 858], "quesadillas": [1100, 906], "sincronizadas": [1100, 845], "arroz-platano": [1100, 970], "consome": [1094, 1072], "vuelve-a-la-vida": [674, 1088], "coctel-camaron": [692, 1100],
+    "camarones-diabla": [1100, 928], "camarones-empanizados": [1100, 997], "queso-fundido": [1100, 952], "coctel-bola": [697, 1100] };
   const medida = f => FOTOS[f] ? FOTOS[f][0] / FOTOS[f][1] : 0; /* ancho entre alto */
   function foto(f, op) {
     op = op || {}; const m = FOTOS[f]; if (!m) return ""; const r = (op.raiz || "") + "fotos/", k = m[0] / Math.max(m[0], m[1]), a = f + (op.claro && (f == "vuelve-a-la-vida" || f == "coctel-camaron") ? "-claro" : "");
@@ -198,7 +200,7 @@
       },
       "Caldos": () => { const T = ["Chico", "Grande"]; return tabla("En cazuela de barro", T, ["Caldo de camarón", "Caldo de pescado", "Caldo combinado"].map(n => porTam(n, info(n).t.replace("Caldo ", "").replace(/^de /, "De ").replace(/^c/, "C"), T, info(n).d))) }
     };
-    const N = { "Bebidas": "Bebidas" }, F = { "Entradas": "empanada", "Cócteles": "vuelve-a-la-vida", "Caldos": "consome", "Platillos": "mojarra" };
+    const N = { "Bebidas": "Bebidas" }, F = { "Entradas": "empanada", "Cócteles": "coctel-bola", "Caldos": "consome", "Platillos": "mojarra" };
     return mn.cat.filter(c => mn.it.some(x => x.c == c)).map(c => {
       let h = CAT[c] ? CAT[c]() : ""; mn.it.filter(x => x.c == c && !usados.has(x.n)).forEach(x => { usados.add(x.n); if (x.n == "Orden de") { const y = Object.assign({}, x, { v: x.v.filter(v => v.p > 0) }); if (y.v.length) h += suelto(y) } else h += suelto(x) });
       if (c == "Bebidas") h += `<div class="pl pl-local"><div class="pl-c"><span class="pl-n">Cerveza y vino</span></div><p>Solo en el local.</p><ul>${LOCAL.map(l => l[2].map(r => fila((l[0] == "Vino" ? "Vino, " + minus(r[0]) : l[0] == "Cervezas" ? r[0] : r[0]), "", `<b>${l[0] == "Para prepararla" ? "+" : ""}${pesos(r[1])}</b>`)).join("")).join("")}</ul></div>`;
@@ -207,7 +209,9 @@
   }
 
   /* ---------- la lotería: el número de cada carta es su precio ----------
-     n = platillo · va = variante cuyo precio se muestra (si no, el más bajo) · c = color · m = dibujo del fondo · a = ancho de la foto dentro de la carta (%) · g = giro */
+     n = platillo · va = variante cuyo precio se muestra (si no, el más bajo) · c = color · m = dibujo del fondo · a = ancho de la foto dentro de la carta (%) · g = giro
+     k = clave, solo si un platillo tiene más de una carta · f = foto, si no es la del platillo
+     es = estilo que se enseña · mas = opción que también lleva la foto · solo = la carta es de esa variante: si se agota, la carta sale agotada */
   const LOTERIA = [
     { n: "Quesadilla", t: "La Quesadilla", v: "¿Con queso o sin queso? Mientras lo discuten, yo me la como.", c: "turquesa", m: "olas", a: 104, g: -8 },
     { n: "Consomé", va: "Solo", t: "El Consomé", v: "El que levanta muertos… y también crudos.", c: "rosa", m: "sol", a: 98, g: 0 },
@@ -218,15 +222,20 @@
     { n: "Cóctel de camarón", va: "Chico", t: "El Cóctel", v: "Camarón que se duerme amanece en cóctel.", c: "oro", m: "olas", a: 64, g: 3 },
     { n: "Sincronizadas", va: "De camarón", t: "Las Sincronizadas", v: "Llegan juntas y se acaban juntas.", c: "rosa", m: "puntos", a: 118, g: -5 },
     { n: "Vuelve a la vida", va: "Chico", t: "Vuelve a la vida", v: "El que ayer se fue de fiesta, con esta copa se endereza.", c: "turquesa", m: "sol", a: 63, g: -3 },
+    { n: "Especial de mariscos", va: "Queso fundido", solo: 1, t: "El Queso fundido", v: "Se estira más que la quincena.", c: "lila", m: "puntos", a: 106, g: -4 },
+    { n: "Camarones", va: "", es: "Diabla", mas: "Camarón pelado", t: "Los Endiablados", v: "Camarones a la diabla, pelados: el diablo ya les quitó el saco.", c: "cielo", m: "sol", a: 110, g: 5 },
+    { n: "Camarones", k: "Camarones empanizados", va: "", es: "Empanizados", f: "camarones-empanizados", t: "Los Empanizados", v: "Se fueron a la playa y volvieron dorados.", c: "turquesa", m: "olas", a: 108, g: -5 },
     { n: "Mojarra", va: "Mediana", t: "La Mojarra", v: "El pez por la boca muere; la mojarra, por la tuya.", c: "oro", m: "puntos", a: 168, g: -38 }
   ];
-  const cartaDe = n => LOTERIA.find(l => l.n == n);
-  function precioDe(mn, l) { const x = mn.it.find(y => y.n == l.n); if (!x) return null; const ag = agotado(x), v = l.va != null && x.v.find(y => y.l == l.va && (ag || !y.a)); if (ag) return { p: v ? v.p : Math.min(...x.v.map(y => y.p)), a: 1 }; return { p: v ? v.p : desde(x).min } }
+  const clave = l => l.k || l.n, cartaDe = k => LOTERIA.find(l => clave(l) == k);
+  /* liga para pedir; si la carta es de un estilo o una variante, llega ya escogido */
+  const ligaDe = l => info(l.n).id + (l.es ? "/" + slug(ESTILOS[l.es]) + (l.mas ? "/" + slug(l.mas) : "") : l.solo ? "/" + slug(nomV(l.n, l.va)) : "");
+  function precioDe(mn, l) { const x = mn.it.find(y => y.n == l.n); if (!x) return null; const e = l.es && (x.m || []).find(m => m.l == l.es), u = l.solo && x.v.find(y => y.l == l.va); if ((l.es && !e) || (l.solo && !u)) return null; const ag = agotado(x) || !!(e && e.a) || !!(u && u.a), v = l.va != null && x.v.find(y => y.l == l.va && (ag || !y.a)); if (ag) return { p: v ? v.p : Math.min(...x.v.map(y => y.p)), a: 1 }; return { p: v ? v.p : desde(x).min } }
   function loteria(mn, op) {
     op = op || {}; const L = (op.pedir || "pedir/") + "#";
     const cs = LOTERIA.map(l => ({ l, p: precioDe(mn, l) })).filter(o => o.p).sort((a, b) => a.p.p - b.p.p);
-    return cs.map(({ l, p }, i) => { const f = info(l.n).f; return `<li class="lc" style="--i:${i}"><a href="${L}${info(l.n).id}" data-carta="${esc(l.n)}"><span class="lc-m c-${l.c} m-${l.m}"><b class="lc-p">${p.a ? "Agotado" : pesos(p.p)}</b><span class="lc-f" style="width:${l.a}%;--g:${l.g}deg">${foto(f, { claro: true, raiz: op.raiz, sizes: "(min-width:1100px) 230px, (min-width:700px) 30vw, 48vw" })}</span></span><span class="lc-t">${esc(l.t)}</span><span class="lc-v">${esc(l.v)}</span></a></li>` }).join("\n");
+    return cs.map(({ l, p }, i) => { const f = l.f || info(l.n).f; return `<li class="lc" style="--i:${i}"><a href="${L}${ligaDe(l)}" data-carta="${esc(clave(l))}"><span class="lc-m c-${l.c} m-${l.m}"><b class="lc-p">${p.a ? "Agotado" : pesos(p.p)}</b><span class="lc-f" style="width:${l.a}%;--g:${l.g}deg">${foto(f, { claro: true, raiz: op.raiz, sizes: "(min-width:1100px) 230px, (min-width:700px) 30vw, 48vw" })}</span></span><span class="lc-t">${esc(l.t)}</span><span class="lc-v">${esc(l.v)}</span></a></li>` }).join("\n");
   }
 
-  G.Carta = { TEL, MAPA, PLATILLOS, ESTILOS, ESTD, CON_ESTILO, estilos, esc, pesos, slug, info, nomV, porId, ahora, mins, h12, hh, trae, pide, campos, guardado, disp, agotado, desde, foto, medida, html, minus, lista, LOTERIA, cartaDe, precioDe, loteria };
+  G.Carta = { TEL, MAPA, PLATILLOS, ESTILOS, ESTD, CON_ESTILO, estilos, esc, pesos, slug, info, nomV, porId, ahora, mins, h12, hh, trae, pide, campos, guardado, disp, agotado, desde, foto, medida, html, minus, lista, LOTERIA, clave, cartaDe, ligaDe, precioDe, loteria };
 })(typeof window !== "undefined" ? window : globalThis);
